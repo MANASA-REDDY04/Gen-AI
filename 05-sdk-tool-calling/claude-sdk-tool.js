@@ -54,14 +54,29 @@ async function init(){
     ]
   })
 
-  const secondResponse = await client.messages.create({
+  const stream = client.messages.stream({
     max_tokens: 1024,
     messages: MESSAGES_DB,
     tools,
     model: 'claude-sonnet-4-6'
-  })
+  });
 
-  console.log(secondResponse.content[0].text);
+  /*
+  streams the events, which contains 
+  content_block_start  ---> content_block_delta (actual content) ---> content_block_stop
+  [
+    {
+      type: 'content_block_delta'
+      delta: {type: 'text_delta', text: 'text here'}
+    }
+  ]
+  */
+  for await (const event of stream) {
+    if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
+      process.stdout.write(event.delta.text);
+    }
+  }
+  console.log();
 }
 
 init();
