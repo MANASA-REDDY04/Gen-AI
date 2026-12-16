@@ -1,0 +1,22 @@
+{
+  "name": "06-rag",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@langchain/anthropic": "^1.6.9",
+    "@langchain/community": "^1.1.29",
+    "@langchain/core": "^1.5.4",
+    "@langchain/qdrant": "^1.0.3",
+    "@langchain/textsplitters": "^1.0.2",
+    "dotenv": "^18.0.10",
+    "pdf-parse": "^2.4.5"
+  }
+}
